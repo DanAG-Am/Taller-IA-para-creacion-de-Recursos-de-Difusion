@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183d32">
+  <meta name="description" content="Taller interactivo para planear una campaña de difusión por el Día Mundial del Suelo 2026.">
+  <title>Día Mundial del Suelo 2026 · Taller de campañas</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --forest: #183d32;
+      --forest-light: #285445;
+      --moss: #dce8c9;
+      --paper: #fbf8ef;
+      --sand: #f0e7d4;
+      --soil: #8d5638;
+      --ink: #20342c;
+      --muted: #64736a;
+      --line: #e6e2d7;
+      --white: #fffefa;
+      --shadow: 0 18px 50px #193a2b12;
+      font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.6; }
+    button, input, select { font: inherit; }
+    button, a, select, input { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid #d29154;
+      outline-offset: 3px;
+    }
+
+    .topbar {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 14px max(5vw, calc((100% - 1160px) / 2));
+      background: var(--paper);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: .88rem; font-weight: 750; letter-spacing: -.02em; }
+    .brand-icon { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: var(--moss); font-size: 19px; }
+    .topbar a { text-decoration: none; }
+    .topbar nav { display: flex; flex-wrap: wrap; gap: 24px; color: var(--muted); font-size: .83rem; font-weight: 650; }
+    .topbar nav a:hover { color: var(--forest); }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(62px, 9vw, 112px) 24px 84px;
+      color: #fffdf6;
+      background:
+        radial-gradient(ellipse at 87% 2%, #7c9a5d55 0, transparent 31%),
+        radial-gradient(ellipse at 13% 96%, #8e573d42 0, transparent 32%),
+        var(--forest);
+    }
+    .hero::after {
+      position: absolute;
+      right: -80px;
+      bottom: -180px;
+      width: 470px;
+      height: 470px;
+      border: 1px solid #ffffff1c;
+      border-radius: 50%;
+      box-shadow: 0 0 0 38px #ffffff08, 0 0 0 78px #ffffff08, 0 0 0 118px #ffffff08;
+      content: "";
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; width: min(100%, 1000px); margin: 0 auto; }
+    .eyebrow { margin: 0 0 16px; color: #cdddac; font-size: .75rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    h1 { max-width: 760px; margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(3rem, 8vw, 6.4rem); font-weight: 500; letter-spacing: -.065em; line-height: .99; }
+    h1 span { color: #dce8c9; }
+    .hero-copy { max-width: 630px; margin: 25px 0 30px; color: #e0e9df; font-size: clamp(1rem, 2vw, 1.14rem); }
+    .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; color: #e0e9df; font-size: .86rem; }
+    .date-pill { padding: 7px 13px; border: 1px solid #ffffff38; border-radius: 99px; font-weight: 700; }
+    .hero-link { display: inline-flex; align-items: center; gap: 9px; margin-top: 37px; padding: 12px 18px; border-radius: 8px; background: #e0e8c9; color: var(--forest); font-size: .88rem; font-weight: 750; text-decoration: none; }
+    .hero-link:hover { background: white; }
+
+    main { padding: 68px 24px 78px; }
+    .section-heading { width: min(100%, 850px); margin: 0 auto 34px; text-align: center; }
+    .section-heading .eyebrow { color: var(--soil); }
+    h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.12; }
+    .section-heading > p:last-child { max-width: 650px; margin: 14px auto 0; color: var(--muted); }
+    .tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; width: min(100%, 1000px); margin: 0 auto; align-items: stretch; }
+    .tool-card { padding: clamp(23px, 4vw, 36px); border: 1px solid var(--line); border-radius: 15px; background: var(--white); box-shadow: var(--shadow); }
+    .card-kicker { display: flex; align-items: center; gap: 10px; margin-bottom: 17px; color: var(--soil); font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .card-kicker span { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 50%; background: var(--sand); font-size: 16px; letter-spacing: 0; }
+    .tool-card h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.7rem; font-weight: 500; letter-spacing: -.035em; line-height: 1.15; }
+    .card-intro { margin: 10px 0 23px; color: var(--muted); font-size: .9rem; }
+    .field { display: grid; gap: 7px; margin-top: 15px; }
+    .field label, .field-label { color: var(--ink); font-size: .82rem; font-weight: 750; }
+    select, input[type="date"] { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #d8d9cf; border-radius: 7px; background: #fff; color: var(--ink); }
+    .prompt-output { min-height: 135px; margin: 18px 0 13px; padding: 15px; border: 1px solid #e8e4d8; border-radius: 8px; background: #f8f6ef; color: #44564c; font-size: .87rem; line-height: 1.65; }
+    .button {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 15px;
+      border: 0;
+      border-radius: 7px;
+      background: var(--forest);
+      color: white;
+      cursor: pointer;
+      font-size: .84rem;
+      font-weight: 750;
+    }
+    .button:hover { background: var(--forest-light); }
+    .button:disabled { background: #a4afa8; cursor: not-allowed; }
+    .button-secondary { border: 1px solid #ccd4c7; background: white; color: var(--forest); }
+    .button-secondary:hover { background: #f2f5ee; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+    .status { min-height: 1.5em; margin: 10px 0 0; color: var(--forest-light); font-size: .82rem; }
+
+    .calendar-list { display: grid; gap: 0; margin-top: 20px; }
+    .calendar-step { display: grid; grid-template-columns: 90px 1fr; gap: 13px; padding: 13px 0; border-top: 1px solid var(--line); }
+    .step-date { color: var(--soil); font-size: .79rem; font-weight: 800; line-height: 1.45; }
+    .step-copy strong { display: block; font-size: .88rem; }
+    .step-copy span { display: block; margin-top: 2px; color: var(--muted); font-size: .8rem; }
+    .event-date { margin-top: 17px; }
+
+    .check-progress { display: flex; justify-content: space-between; gap: 12px; margin: 20px 0 8px; color: var(--muted); font-size: .78rem; font-weight: 700; }
+    .progress-track { height: 7px; overflow: hidden; border-radius: 99px; background: #eae8df; }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: #64804f; transition: width .2s ease; }
+    .ai-toggle { display: flex; align-items: flex-start; gap: 10px; margin: 20px 0 14px; padding: 13px; border-radius: 8px; background: #f5f2e8; font-size: .83rem; }
+    input[type="checkbox"], input[type="radio"] { accent-color: var(--forest); }
+    .ai-toggle input { width: 18px; height: 18px; margin: 2px 0 0; flex: 0 0 auto; }
+    .check-list { display: grid; gap: 1px; }
+    .check-item { display: flex; align-items: flex-start; gap: 11px; padding: 12px 4px; border-bottom: 1px solid #efede5; font-size: .86rem; }
+    .check-item input { width: 18px; height: 18px; margin: 2px 0 0; flex: 0 0 auto; }
+    .check-note { min-height: 1.5em; margin: 14px 0 0; color: var(--forest-light); font-size: .82rem; }
+
+    .quiz-progress { color: var(--muted); font-size: .8rem; font-weight: 700; }
+    .question { margin: 14px 0 15px; font-size: 1.08rem; font-weight: 700; line-height: 1.4; }
+    .answers { display: grid; gap: 9px; }
+    .answer {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border: 1px solid #e5e3d8;
+      border-radius: 7px;
+      background: #fff;
+      cursor: pointer;
+      font-size: .86rem;
+      line-height: 1.45;
+    }
+    .answer:hover { border-color: #9bab86; background: #fcfcf8; }
+    .answer input { margin-top: 3px; flex: 0 0 auto; }
+    .quiz-feedback { min-height: 48px; margin: 13px 0 5px; font-size: .84rem; }
+    .quiz-feedback.correct { color: #315d3d; }
+    .quiz-feedback.incorrect { color: #9b4e31; }
+    .quiz-result { margin: 12px 0; padding: 15px; border-radius: 8px; background: #edf2e5; color: var(--forest); font-weight: 700; }
+
+    .closing { padding: 40px 24px; background: var(--sand); text-align: center; }
+    .closing p { max-width: 700px; margin: 9px auto 0; color: #5d675e; font-size: .86rem; }
+    footer { padding: 17px 24px; background: var(--forest); color: #e1e9dd; text-align: center; font-size: .75rem; }
+
+    @media (max-width: 700px) {
+      .topbar { align-items: flex-start; flex-direction: column; gap: 10px; padding: 14px 22px; }
+      .topbar nav { gap: 15px; font-size: .77rem; }
+      .hero { padding: 67px 23px 65px; }
+      .tool-grid { grid-template-columns: 1fr; max-width: 520px; }
+      main { padding: 55px 18px 58px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio"><span class="brand-icon" aria-hidden="true">🌱</span> Taller de campañas del suelo</a>
+    <nav aria-label="Herramientas del taller">
+      <a href="#constructor">Prompts</a>
+      <a href="#calendario">Calendario</a>
+      <a href="#verificacion">Verificación</a>
+      <a href="#quiz">Mini quiz</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="hero-inner">
+      <p class="eyebrow">Aprender · crear · compartir</p>
+      <h1>Día Mundial<br>del Suelo <span>2026</span></h1>
+      <p class="hero-copy">Ideas que echan raíces. Practica cómo crear y difundir una campaña ambiental clara, útil y responsable.</p>
+      <div class="hero-meta"><span class="date-pill">5 de diciembre de 2026</span><span>Un taller práctico en cuatro pasos</span></div>
+      <a class="hero-link" href="#taller">Explorar las herramientas <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+
+  <main id="taller">
+    <div class="section-heading">
+      <p class="eyebrow">Tu caja de herramientas</p>
+      <h2>De la idea a la difusión</h2>
+      <p>Cuatro actividades para practicar lo visto en la sesión: escribir un buen prompt, planear el calendario, revisar antes de publicar y comprobar lo aprendido.</p>
+    </div>
+
+    <div class="tool-grid">
+      <section class="tool-card" id="constructor" aria-labelledby="prompt-title">
+        <div class="card-kicker"><span aria-hidden="true">✳</span> 01 · Crear</div>
+        <h3 id="prompt-title">Constructor de prompts</h3>
+        <p class="card-intro">Elige los datos de tu campaña y obtén un prompt listo para copiar en Copilot, ChatGPT o Gemini.</p>
+        <div class="field">
+          <label for="topic">Tema de la campaña</label>
+          <select id="topic">
+            <option>La importancia de un suelo sano</option>
+            <option>Compostaje y aprovechamiento de residuos orgánicos</option>
+            <option>Prevención de la erosión del suelo</option>
+            <option>Biodiversidad que vive bajo nuestros pies</option>
+            <option>Cuidado del suelo en la comunidad</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="audience">Público</label>
+          <select id="audience">
+            <option>Familias y comunidad local</option>
+            <option>Estudiantes de secundaria</option>
+            <option>Docentes y educadores</option>
+            <option>Productores y personas agricultoras</option>
+            <option>Público general en redes sociales</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="format">Formato</label>
+          <select id="format">
+            <option>Una publicación para redes sociales</option>
+            <option>Un carrusel de cinco láminas</option>
+            <option>Un cartel para imprimir</option>
+            <option>Un guion de video de 30 segundos</option>
+            <option>Un mensaje breve para WhatsApp</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tone">Tono</label>
+          <select id="tone">
+            <option>Cercano, positivo y fácil de entender</option>
+            <option>Inspirador y motivador</option>
+            <option>Claro, didáctico y basado en evidencia</option>
+            <option>Amable y divertido, sin perder rigor</option>
+          </select>
+        </div>
+        <div class="prompt-output" id="prompt-output" aria-live="polite"></div>
+        <div class="button-row">
+          <button class="button" type="button" id="copy-prompt">Copiar prompt</button>
+          <span class="status" id="copy-status" role="status"></span>
+        </div>
+      </section>
+
+      <section class="tool-card" id="calendario" aria-labelledby="calendar-title">
+        <div class="card-kicker"><span aria-hidden="true">▦</span> 02 · Planear</div>
+        <h3 id="calendar-title">Calendario de difusión</h3>
+        <p class="card-intro">Elige la fecha de tu evento. Calculamos cada paso de la campaña para que puedas organizarte con tiempo.</p>
+        <div class="field event-date">
+          <label for="event-date">Fecha del evento</label>
+          <input type="date" id="event-date" value="2026-12-05">
+        </div>
+        <div class="calendar-list" id="calendar-list" aria-live="polite"></div>
+        <p class="status" id="calendar-status" role="status"></p>
+      </section>
+
+      <section class="tool-card" id="verificacion" aria-labelledby="check-title">
+        <div class="card-kicker"><span aria-hidden="true">✓</span> 03 · Revisar</div>
+        <h3 id="check-title">Lista de verificación</h3>
+        <p class="card-intro">Antes de publicar, revisa el contenido, sus fuentes y a quién puede afectar.</p>
+        <label class="ai-toggle" for="used-ai">
+          <input type="checkbox" id="used-ai">
+          <span><strong>Usé inteligencia artificial para crear o editar este contenido.</strong><br>Si la usaste, ninguna revisión se puede saltar: completa todos los puntos.</span>
+        </label>
+        <div class="check-progress"><span id="check-count">0 de 7 revisiones</span><span id="check-percent">0%</span></div>
+        <div class="progress-track" role="progressbar" aria-label="Revisiones completadas" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="check-list" id="check-list">
+          <label class="check-item"><input type="checkbox"><span>Comprobé los datos y las afirmaciones con fuentes confiables.</span></label>
+          <label class="check-item"><input type="checkbox"><span>Revisé que el mensaje sea claro, preciso y adecuado para el público.</span></label>
+          <label class="check-item"><input type="checkbox"><span>Verifiqué nombres, fechas, cifras y enlaces.</span></label>
+          <label class="check-item"><input type="checkbox"><span>Revisé derechos de autor, permisos y atribuciones de imágenes y textos.</span></label>
+          <label class="check-item"><input type="checkbox"><span>Eliminé datos personales y detalles privados que no deben compartirse.</span></label>
+          <label class="check-item"><input type="checkbox"><span>Comprobé que el contenido sea respetuoso, accesible y fácil de leer.</span></label>
+          <label class="check-item"><input type="checkbox"><span>Si usé IA, revisé sus resultados y me hago responsable del contenido final.</span></label>
+        </div>
+        <p class="check-note" id="check-note" role="status">Completa las revisiones antes de publicar.</p>
+      </section>
+
+      <section class="tool-card" id="quiz" aria-labelledby="quiz-title">
+        <div class="card-kicker"><span aria-hidden="true">✎</span> 04 · Aprender</div>
+        <h3 id="quiz-title">Mini quiz</h3>
+        <p class="card-intro">Cinco preguntas para repasar el método SIMPLE, la difusión y el uso responsable de la IA.</p>
+        <div id="quiz-content" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <section class="closing">
+    <h2>Las buenas ideas también se cultivan.</h2>
+    <p>Materiales de la sesión «Diseño y difusión de materiales ambientales con herramientas gratuitas e inteligencia artificial responsable».</p>
+  </section>
+  <footer>Día Mundial del Suelo · 5 de diciembre de 2026</footer>
+
+  <script>
+    const promptControls = ["topic", "audience", "format", "tone"];
+    const promptOutput = document.getElementById("prompt-output");
+
+    function updatePrompt() {
+      const [topic, audience, format, tone] = promptControls.map(id => document.getElementById(id).value);
+      promptOutput.textContent = `Actúa como especialista en comunicación ambiental. Crea ${format.toLowerCase()} sobre ${topic.toLowerCase()}, dirigido a ${audience.toLowerCase()}. Usa un tono ${tone.toLowerCase()}. Incluye un llamado a la acción concreto y una recomendación para verificar los datos con fuentes confiables. No inventes cifras ni referencias.`;
+    }
+
+    promptControls.forEach(id => document.getElementById(id).addEventListener("change", updatePrompt));
+    updatePrompt();
+
+    document.getElementById("copy-prompt").addEventListener("click", async () => {
+      const status = document.getElementById("copy-status");
+      try {
+        await navigator.clipboard.writeText(promptOutput.textContent);
+        status.textContent = "Prompt copiado.";
+      } catch {
+        const temporary = document.createElement("textarea");
+        temporary.value = promptOutput.textContent;
+        temporary.setAttribute("readonly", "");
+        temporary.style.position = "fixed";
+        temporary.style.opacity = "0";
+        document.body.appendChild(temporary);
+        temporary.select();
+        const copied = document.execCommand("copy");
+        temporary.remove();
+        status.textContent = copied ? "Prompt copiado." : "No se pudo copiar. Selecciona y copia el texto.";
+      }
+    });
+
+    const campaignSteps = [
+      [-30, "Define el objetivo", "¿Qué cambio o acción quieres promover?"],
+      [-21, "Prepara los mensajes", "Adapta la idea principal a tu público y formato."],
+      [-14, "Revisa y diseña", "Comprueba los datos, las fuentes y los materiales."],
+      [-7, "Invita a participar", "Comparte la convocatoria y los detalles del evento."],
+      [-3, "Recuerda la fecha", "Publica un recordatorio con la información clave."],
+      [0, "¡Día del evento!", "Comparte lo que sucede e invita a sumarse."],
+      [1, "Agradece y evalúa", "Da las gracias, comparte resultados y anota aprendizajes."]
+    ];
+
+    function dateFromISO(value) {
+      const [year, month, day] = value.split("-").map(Number);
+      return new Date(year, month - 1, day);
+    }
+
+    function renderCalendar() {
+      const value = document.getElementById("event-date").value;
+      const list = document.getElementById("calendar-list");
+      const status = document.getElementById("calendar-status");
+      if (!value) {
+        list.replaceChildren();
+        status.textContent = "Elige una fecha para ver tu calendario.";
+        return;
+      }
+      const eventDate = dateFromISO(value);
+      if (Number.isNaN(eventDate.getTime())) return;
+      const formatter = new Intl.DateTimeFormat("es", { day: "numeric", month: "short", year: "numeric" });
+      list.replaceChildren(...campaignSteps.map(([offset, title, detail]) => {
+        const date = new Date(eventDate);
+        date.setDate(date.getDate() + offset);
+        const row = document.createElement("div");
+        row.className = "calendar-step";
+        const dateLabel = document.createElement("span");
+        dateLabel.className = "step-date";
+        dateLabel.textContent = formatter.format(date);
+        const copy = document.createElement("span");
+        copy.className = "step-copy";
+        const heading = document.createElement("strong");
+        heading.textContent = title;
+        const description = document.createElement("span");
+        description.textContent = detail;
+        copy.append(heading, description);
+        row.append(dateLabel, copy);
+        return row;
+      }));
+      status.textContent = `Plan calculado para el ${new Intl.DateTimeFormat("es", { dateStyle: "long" }).format(eventDate)}.`;
+    }
+
+    document.getElementById("event-date").addEventListener("input", renderCalendar);
+    renderCalendar();
+
+    const checklist = [...document.querySelectorAll("#check-list input[type=checkbox]")];
+    const checkList = document.getElementById("check-list");
+    const aiToggle = document.getElementById("used-ai");
+    const checkNote = document.getElementById("check-note");
+    const progressTrack = document.querySelector(".progress-track");
+
+    function updateChecklist() {
+      const done = checklist.filter(item => item.checked).length;
+      const complete = done === checklist.length;
+      document.getElementById("check-count").textContent = `${done} de ${checklist.length} revisiones`;
+      document.getElementById("check-percent").textContent = `${Math.round(done / checklist.length * 100)}%`;
+      document.getElementById("progress-fill").style.width = `${done / checklist.length * 100}%`;
+      progressTrack.setAttribute("aria-valuenow", done);
+      checkNote.textContent = complete
+        ? "¡Lista completa! Tu contenido está revisado antes de publicar."
+        : aiToggle.checked
+          ? `Te faltan ${checklist.length - done} revisiones. Como usaste IA, completa todos los puntos.`
+          : `Te faltan ${checklist.length - done} revisiones. Complétalas antes de publicar.`;
+    }
+
+    checkList.addEventListener("change", updateChecklist);
+    aiToggle.addEventListener("change", updateChecklist);
+
+    const questions = [
+      {
+        question: "En el método SIMPLE, ¿qué ayuda a definir el objetivo de comunicación?",
+        answers: ["Qué quiero lograr y qué acción espero del público", "Cuántas publicaciones puedo hacer", "Qué herramienta de IA usaré"],
+        correct: 0,
+        explanation: "El objetivo aclara el cambio o la acción que buscamos con la campaña."
+      },
+      {
+        question: "¿Qué hace que un prompt sea útil para crear una pieza de difusión?",
+        answers: ["Pedir muchas cosas sin especificar detalles", "Indicar rol, tema, público, formato y tono", "Copiar el primer resultado sin revisarlo"],
+        correct: 1,
+        explanation: "Un prompt específico orienta mejor el contenido y su formato."
+      },
+      {
+        question: "¿Cuándo conviene empezar a planear la difusión de un evento?",
+        answers: ["Después de que termina", "Con tiempo, asignando tareas y fechas", "El mismo día, sin preparar materiales"],
+        correct: 1,
+        explanation: "Un calendario anticipado permite preparar, revisar y recordar el evento."
+      },
+      {
+        question: "¿Qué debes hacer antes de publicar un dato generado por IA?",
+        answers: ["Comprobarlo con fuentes confiables", "Asumir que es correcto si suena convincente", "Quitar cualquier referencia para ahorrar espacio"],
+        correct: 0,
+        explanation: "La IA puede equivocarse: verifica afirmaciones, cifras y referencias."
+      },
+      {
+        question: "¿Cuál es una práctica responsable al usar IA para una campaña?",
+        answers: ["Compartir datos personales para personalizar el mensaje", "Publicar el resultado sin leerlo", "Revisar el contenido y asumir responsabilidad por la versión final"],
+        correct: 2,
+        explanation: "La persona que publica debe revisar, verificar y hacerse responsable del contenido."
+      }
+    ];
+    let questionIndex = 0;
+    let score = 0;
+
+    function renderQuestion() {
+      const content = document.getElementById("quiz-content");
+      const item = questions[questionIndex];
+      const progress = document.createElement("p");
+      progress.className = "quiz-progress";
+      progress.textContent = `Pregunta ${questionIndex + 1} de ${questions.length}`;
+      const question = document.createElement("p");
+      question.className = "question";
+      question.textContent = item.question;
+      const form = document.createElement("form");
+      form.id = "quiz-form";
+      const answers = document.createElement("div");
+      answers.className = "answers";
+      item.answers.forEach((answer, index) => {
+        const label = document.createElement("label");
+        label.className = "answer";
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = "quiz-answer";
+        input.value = index;
+        const text = document.createElement("span");
+        text.textContent = answer;
+        label.append(input, text);
+        answers.append(label);
+      });
+      const feedback = document.createElement("p");
+      feedback.className = "quiz-feedback";
+      feedback.id = "quiz-feedback";
+      feedback.setAttribute("aria-live", "polite");
+      const button = document.createElement("button");
+      button.className = "button";
+      button.type = "submit";
+      button.textContent = "Comprobar respuesta";
+      form.append(answers, feedback, button);
+      content.replaceChildren(progress, question, form);
+      let answered = false;
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        if (answered) {
+          nextQuestion(event);
+          return;
+        }
+        const selected = form.querySelector('input[name="quiz-answer"]:checked');
+        if (!selected) {
+          feedback.className = "quiz-feedback incorrect";
+          feedback.textContent = "Selecciona una respuesta para continuar.";
+          return;
+        }
+        answered = true;
+        const correct = Number(selected.value) === item.correct;
+        if (correct) score++;
+        feedback.className = `quiz-feedback ${correct ? "correct" : "incorrect"}`;
+        feedback.textContent = `${correct ? "¡Correcto!" : "No exactamente."} ${item.explanation}`;
+        button.textContent = questionIndex === questions.length - 1 ? "Ver resultado" : "Siguiente pregunta";
+        form.querySelectorAll('input[name="quiz-answer"]').forEach(input => { input.disabled = true; });
+      });
+    }
+
+    function nextQuestion(event) {
+      event.preventDefault();
+      questionIndex++;
+      if (questionIndex < questions.length) {
+        renderQuestion();
+        return;
+      }
+      const content = document.getElementById("quiz-content");
+      const result = document.createElement("div");
+      result.className = "quiz-result";
+      result.setAttribute("role", "status");
+      result.textContent = `Obtuviste ${score} de ${questions.length} respuestas correctas. ${score === questions.length ? "¡Excelente trabajo!" : "Repasa las respuestas y vuelve a intentarlo."}`;
+      const restart = document.createElement("button");
+      restart.className = "button button-secondary";
+      restart.type = "button";
+      restart.textContent = "Intentarlo de nuevo";
+      restart.addEventListener("click", () => {
+        questionIndex = 0;
+        score = 0;
+        renderQuestion();
+      });
+      content.replaceChildren(result, restart);
+    }
+
+    renderQuestion();
+  </script>
+</body>
+</html>
